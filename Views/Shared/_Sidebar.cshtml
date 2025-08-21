@@ -1,0 +1,43 @@
+﻿<aside class="w-64 bg-white shadow-lg fixed left-0 top-16 bottom-0 overflow-y-auto">
+    <nav class="p-4 space-y-2">
+        <!-- Dashboard - Active by default -->
+        <div class="sidebar-item p-3 rounded-lg cursor-pointer transition-all duration-200 bg-gradient-to-r from-blue-500 to-purple-600 text-white" onclick="showModule('dashboard', this)">
+            <div class="flex items-center space-x-3">
+                <span class="text-lg">🏠</span>
+                <span class="font-medium">Dashboard</span>
+            </div>
+        </div>
+
+        <!-- Human Resources -->
+        <div class="sidebar-item p-3 rounded-lg cursor-pointer transition-all duration-200 text-gray-700 hover:text-white" onclick="showModule('hr', this)">
+            <div class="flex items-center space-x-3">
+                <span class="text-lg">👥</span>
+                <span class="font-medium">Human Resources</span>
+            </div>
+        </div>
+
+        <!-- Sales -->
+        <div class="sidebar-item p-3 rounded-lg cursor-pointer transition-all duration-200 text-gray-700 hover:text-white" onclick="showModule('sales', this)">
+            <div class="flex items-center space-x-3">
+                <span class="text-lg">💰</span>
+                <span class="font-medium">Sales & CRM</span>
+            </div>
+        </div>
+
+        <!-- Inventory -->
+        <div class="sidebar-item p-3 rounded-lg cursor-pointer transition-all duration-200 text-gray-700 hover:text-white" onclick="showModule('inventory', this)">
+            <div class="flex items-center space-x-3">
+                <span class="text-lg">📦</span>
+                <span class="font-medium">Inventory</span>
+            </div>
+        </div>
+
+        <!-- POS -->
+        <div class="sidebar-item p-3 rounded-lg cursor-pointer transition-all duration-200 text-gray-700 hover:text-white" onclick="showModule('pos', this)">
+            <div class="flex items-center space-x-3">
+                <span class="text-lg">💳</span>
+                <span class="font-medium">POS</span>
+            </div>
+        </div>
+    </nav>
+</aside>

@@ -1,0 +1,573 @@
+﻿<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+    <div class="bg-white p-6 rounded-xl shadow-sm text-center card-hover transition-all duration-200">
+        <div class="text-3xl mb-2">👥</div>
+        <div class="text-2xl font-bold text-gray-800" id="totalEmployees">156</div>
+        <div class="text-gray-600">Total Employees</div>
+    </div>
+    <div class="bg-white p-6 rounded-xl shadow-sm text-center card-hover transition-all duration-200">
+        <div class="text-3xl mb-2">✅</div>
+        <div class="text-2xl font-bold text-green-600" id="activeEmployees">142</div>
+        <div class="text-gray-600">Active</div>
+    </div>
+    <div class="bg-white p-6 rounded-xl shadow-sm text-center card-hover transition-all duration-200">
+        <div class="text-3xl mb-2">📅</div>
+        <div class="text-2xl font-bold text-yellow-600" id="onLeaveEmployees">12</div>
+        <div class="text-gray-600">On Leave</div>
+    </div>
+    <div class="bg-white p-6 rounded-xl shadow-sm text-center card-hover transition-all duration-200">
+        <div class="text-3xl mb-2">❌</div>
+        <div class="text-2xl font-bold text-red-600" id="terminatedEmployees">2</div>
+        <div class="text-gray-600">Terminated</div>
+    </div>
+</div>
+
+<!-- Contract Status Overview -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-6">
+    <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-6 rounded-xl shadow-sm text-center card-hover transition-all duration-200">
+        <div class="text-3xl mb-2">🏢</div>
+        <div class="text-2xl font-bold text-blue-700" id="regularEmployees">98</div>
+        <div class="text-blue-600 font-medium">Regular</div>
+    </div>
+    <div class="bg-gradient-to-br from-yellow-50 to-yellow-100 p-6 rounded-xl shadow-sm text-center card-hover transition-all duration-200">
+        <div class="text-3xl mb-2">⏳</div>
+        <div class="text-2xl font-bold text-yellow-700" id="probationaryEmployees">35</div>
+        <div class="text-yellow-600 font-medium">Probationary</div>
+    </div>
+    <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-6 rounded-xl shadow-sm text-center card-hover transition-all duration-200">
+        <div class="text-3xl mb-2">⏰</div>
+        <div class="text-2xl font-bold text-purple-700" id="partTimeEmployees">15</div>
+        <div class="text-purple-600 font-medium">Part-time</div>
+    </div>
+    <div class="bg-gradient-to-br from-green-50 to-green-100 p-6 rounded-xl shadow-sm text-center card-hover transition-all duration-200">
+        <div class="text-3xl mb-2">📋</div>
+        <div class="text-2xl font-bold text-green-700" id="contractualEmployees">8</div>
+        <div class="text-green-600 font-medium">Contractual</div>
+    </div>
+</div>
+    
+
+<div class="bg-white rounded-xl shadow-sm overflow-hidden">
+        <div class="p-6 border-b border-gray-200">
+            <div class="flex justify-between items-center mb-4">
+                <h3 class="text-lg font-semibold text-gray-800">Employee Directory</h3>
+            <button onclick="showAddEmployeeModal()" id="addEmployeeBtn" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition-colors">
+                    Add Employee
+                </button>
+            </div>
+
+            <!-- Filter Controls -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Search by Name</label>
+                    <input type="text" id="nameFilter" placeholder="Search employees..." class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" onkeyup="applyFilters()">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Department</label>
+                    <select id="departmentFilter" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" onchange="applyFilters()">
+                        <option value="">All Departments</option>
+                        <option value="Engineering">Engineering</option>
+                        <option value="Marketing">Marketing</option>
+                        <option value="Sales">Sales</option>
+                        <option value="Finance">Finance</option>
+                        <option value="Human Resources">Human Resources</option>
+                        <option value="Operations">Operations</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Contract Status</label>
+                    <select id="contractFilter" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" onchange="applyFilters()">
+                        <option value="">All Contract Types</option>
+                        <option value="Regular">Regular</option>
+                        <option value="Probationary">Probationary</option>
+                        <option value="Part-time">Part-time</option>
+                        <option value="Contractual">Contractual</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Status</label>
+                    <select id="statusFilter" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" onchange="applyFilters()">
+                        <option value="">All Statuses</option>
+                        <option value="Active">✅ Active</option>
+                        <option value="On Leave">📅 On Leave</option>
+                        <option value="Terminated">❌ Terminated</option>
+                        <option value="On-leave">📅 On-leave</option>
+                        <option value="Inactive">⏸️ Inactive</option>
+                        <option value="Suspended">⚠️ Suspended</option>
+                        <option value="Probationary">⏳ Probationary</option>
+                        <option value="Contract Ended">📋 Contract Ended</option>
+                        <option value="Resigned">👋 Resigned</option>
+                        <option value="Retired">🎯 Retired</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Filter Summary and Clear Button -->
+            <div class="flex justify-between items-center">
+                <div id="filterSummary" class="text-sm text-gray-600"></div>
+                <button onclick="clearFilters()" class="text-sm text-blue-600 hover:text-blue-800 underline">
+                    Clear All Filters
+                </button>
+            </div>
+        </div>
+        <div class="overflow-x-auto">
+            <table class="w-full">
+                <thead class="bg-gray-50">
+                    <tr>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Employee</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Department</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Position</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Contract Status</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+                        <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="employeeTableBody" class="divide-y divide-gray-200">
+                    <!-- Employee rows will be populated by JavaScript -->
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+
+
+<div class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4" id="addEmployeeModal">
+    <div class="bg-white rounded-xl shadow-2xl max-w-6xl w-full max-h-[90vh] overflow-y-auto">
+        <div class="p-6 border-b border-gray-200 sticky top-0 bg-white">
+            <div class="flex justify-between items-center">
+                <h2 class="text-2xl font-bold text-gray-800">Add New Employee</h2>
+                <button onclick="hideAddEmployeeModal()" class="modal-close-btn text-gray-500 hover:text-gray-700 text-2xl">&times;</button>
+            </div>
+        </div>
+
+        <form id="addEmployeeForm" class="add-employee-form p-6 space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Employee ID</label>
+                    <input type="text" id="EmployeeId " name="EmployeeId " readonly placeholder="Auto-generated" class="w-full p-2 border border-gray-300 rounded-lg bg-gray-100">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">First Name *</label>
+                    <input type="text" id="FirstName" name="FirstName" required class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Middle Name</label>
+                    <input type="text" id="MiddleName" name="MiddleName" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Last Name *</label>
+                    <input type="text" id="LastName" name="LastName" required class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Preferred Name</label>
+                    <input type="text" id="PreferredName" name="PreferredName" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Personal Email *</label>
+                    <input type="email" id="PersonalEmail" name="PersonalEmail" required class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Company Email</label>
+                    <input type="email" id="CompanyEmail" name="CompanyEmail" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Date of Birth *</label>
+                    <input type="date" id="DateOfBirth" name="DateOfBirth" required class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Gender *</label>
+                    <select id="Gender" name="Gender" required class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                        <option value="">Select Gender</option>
+                        <option value="Male">Male</option>
+                        <option value="Female">Female</option>
+                        <option value="Non-binary">Non-binary</option>
+                        <option value="Prefer not to say">Prefer not to say</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Pronouns</label>
+                    <select id="Pronouns" name="Pronouns" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                        <option value="">Select Pronouns</option>
+                        <option value="he/him">he/him</option>
+                        <option value="she/her">she/her</option>
+                        <option value="they/them">they/them</option>
+                        <option value="other">Other</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Marital Status *</label>
+                    <select id="MaritalStatus" name="MaritalStatus" required class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                        <option value="">Select Status</option>
+                        <option value="Single">Single</option>
+                        <option value="Married">Married</option>
+                        <option value="Divorced">Divorced</option>
+                        <option value="Widowed">Widowed</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Nationality *</label>
+                    <input type="text" id="Nationality" name="Nationality" required class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Ethnicity</label>
+                    <input type="text" id="Ethnicity" name="Ethnicity" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Disability Status</label>
+                    <select id="DisabilityStatus" name="DisabilityStatus" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                        <option value="">Select Status</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                        <option value="Prefer not to say">Prefer not to say</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Blood Type</label>
+                    <select id="BloodType" name="BloodType" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                        <option value="">Select Blood Type</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Emergency Contacts -->
+            <div class="mt-6">
+                <h4 class="text-md font-semibold text-blue-700 mb-3 section-title">🚨 Emergency Contacts</h4>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Emergency Contact Name *</label>
+                        <input type="text" id="EmergencyContactName" name="EmergencyContactName" required class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Relationship *</label>
+                        <input type="text" id="EmergencyContactRelationship" name="EmergencyContactRelationship" required class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Emergency Contact Phone *</label>
+                        <input type="tel" id="EmergencyContactPhone" name="EmergencyContactPhone" required class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Department *</label>
+                    <select id="Department" name="Department" required class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                        <option value="">Select Department</option>
+                        <option value="Engineering">Engineering</option>
+                        <option value="Marketing">Marketing</option>
+                        <option value="Sales">Sales</option>
+                        <option value="Finance">Finance</option>
+                        <option value="Human Resources">Human Resources</option>
+                        <option value="Operations">Operations</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Department ID</label>
+                    <input type="text" id="DepartmentID" name="DepartmentID" readonly placeholder="Auto-generated" class="w-full p-2 border border-gray-300 rounded-lg bg-gray-100">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Department Head</label>
+                    <input type="text" id="DepartmentHead" name="DepartmentHead" readonly placeholder="Auto-generated" class="w-full p-2 border border-gray-300 rounded-lg bg-gray-100">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Position Title *</label>
+                    <input type="text" id="PositionTitle" name="PositionTitle" required class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Job Code *</label>
+                    <input type="text" id="JobCode" name="JobCode" required class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Job Level *</label>
+                    <select id="JobLevel" name="JobLevel" required class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                        <option value="">Select Level</option>
+                        <option value="Entry">Entry Level</option>
+                        <option value="Junior">Junior</option>
+                        <option value="Mid">Mid Level</option>
+                        <option value="Senior">Senior</option>
+                        <option value="Lead">Lead</option>
+                        <option value="Manager">Manager</option>
+                        <option value="Director">Director</option>
+                        <option value="VP">VP</option>
+                        <option value="C-Level">C-Level</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Location Type *</label>
+                    <select id="LocationType" name="LocationType" required class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                        <option value="Onsite" selected>Onsite</option>
+                        <option value="Remote">Remote</option>
+                        <option value="Hybrid">Hybrid</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Employment Type *</label>
+                    <select id="EmploymentType" name="EmploymentType" required class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                        <option value="">Select Type</option>
+                        <option value="Full-time">Full-time</option>
+                        <option value="Part-time">Part-time</option>
+                        <option value="Contractor">Contractor</option>
+                        <option value="Intern">Intern</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Employment Status</label>
+                    <select id="EmploymentStatus" name="EmploymentStatus" required class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                        <option value="Active" selected>Active</option>
+                        <option value="On-leave">On Leave</option>
+                        <option value="Terminated">Terminated</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Hire Date *</label>
+                    <input type="date" id="HireDate" name="HireDate" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Probation End Date</label>
+                    <input type="date" id="ProbationEndDate" name="ProbationEndDate" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-1">Office Location</label>
+                    <input type="text" id="OfficeLocation" name="OfficeLocation" placeholder="Floor, Desk, Building" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                </div>
+            </div>
+
+
+            <!-- 3. Modern Work Arrangements -->
+            <div class="bg-purple-50 p-4 rounded-lg">
+                <h3 class="text-lg font-semibold text-purple-800 mb-4 section-title">💻 Modern Work Arrangements</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Schedule Type</label>
+                        <select id="ScheduleType" name="ScheduleType" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            <option value="Fixed">Fixed</option>
+                            <option value="Flexible">Flexible</option>
+                            <option value="Rotating">Rotating</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Core Working Hours</label>
+                        <input type="text" id="CoreWorkingHours" name="CoreWorkingHours" placeholder="9:00 AM - 5:00 PM" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">WFH Days per Week</label>
+                        <select id="WFHDaysPerWeek" name="WFHDaysPerWeek" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            <option value="0">0 days</option>
+                            <option value="1">1 day</option>
+                            <option value="2">2 days</option>
+                            <option value="3">3 days</option>
+                            <option value="4">4 days</option>
+                            <option value="5">5 days (Full Remote)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Office Days per Week</label>
+                        <select id="OfficeDaysPerWeek" name="OfficeDaysPerWeek" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            <option value="0">0 days</option>
+                            <option value="1">1 day</option>
+                            <option value="2">2 days</option>
+                            <option value="3">3 days</option>
+                            <option value="4">4 days</option>
+                            <option value="5">5 days (Full Onsite)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Company Equipment *</label>
+                        <input type="text" id="CompanyEquipment" name="CompanyEquipment"required placeholder="Laptop, Phone, etc." class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4. Compensation & Benefits -->
+            <div class="bg-yellow-50 p-4 rounded-lg">
+                <h3 class="text-lg font-semibold text-yellow-800 mb-4 section-title">💰 Compensation & Benefits</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Base Salary (₱) *</label>
+                        <input type="number" id="BaseSalary" name="BaseSalary" required class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Currency</label>
+                        <select id="Currency" name="Currency" required class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            <option value="PHP">PHP (Philippine Peso)</option>
+                            <option value="USD">USD (US Dollar)</option>
+                            <option value="EUR">EUR (Euro)</option>
+                            <option value="GBP">GBP (British Pound)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Pay Frequency</label>
+                        <select id="PayFrequency" name="PayFrequency" required class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            <option value="Monthly">Monthly</option>
+                            <option value="Bi-weekly">Bi-weekly</option>
+                            <option value="Weekly">Weekly</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Bonus Eligibility</label>
+                        <select id="BonusEligibility" name="BonusEligibility" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Target Bonus %</label>
+                        <input type="number" id="TargetBonusPercentage" name="TargetBonusPercentage" step="0.1" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Retirement Plan *</label>
+                        <select id="RetirementPlan" name="RetirementPlan" required class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            <option value="">Select Plan</option>
+                            <option value="401k">401(k)</option>
+                            <option value="Pension">Pension</option>
+                            <option value="Both">Both</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">T-shirt Size */label>
+                        <select id="TShirtSize" name="TShirtSize" required class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            <option value="">Select Size</option>
+                            <option value="XS">XS</option>
+                            <option value="S">S</option>
+                            <option value="M">M</option>
+                            <option value="L">L</option>
+                            <option value="XL">XL</option>
+                            <option value="XXL">XXL</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. Skills & Development -->
+            <div class="bg-indigo-50 p-4 rounded-lg">
+                <h3 class="text-lg font-semibold text-indigo-800 mb-4 section-title">🎓 Skills & Development</h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Technical Skills</label>
+                        <textarea id="TechnicalSkills" name="TechnicalSkills" rows="3" placeholder="JavaScript, Python, React, etc." class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Certifications</label>
+                        <textarea id="Certifications" name="Certifications" rows="3" placeholder="AWS Certified, PMP, etc." class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"></textarea>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Languages</label>
+                        <input type="text" id="Languages" name="Languages" placeholder="English (Native), Spanish (Fluent)" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Education *</label>
+                        <input type="text" id="Education" name="Education" required placeholder="Bachelor's in Computer Science" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Career Aspirations</label>
+                        <textarea id="CareerAspirations" name="CareerAspirations" rows="2" placeholder="Goals and career path interests" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. Time & Attendance -->
+            <div class="bg-red-50 p-4 rounded-lg">
+                <h3 class="text-lg font-semibold text-red-800 mb-4 section-title">⏰ Time & Attendance</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Standard Workweek Hours</label>
+                        <input type="number" id="StandardWorkweekHours" name="StandardWorkweekHours" value="40" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Clock-in Method</label>
+                        <select id="ClockInMethod" name="ClockInMethod" required class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            <option value="Mobile">Mobile App</option>
+                            <option value="Biometric">Biometric</option>
+                            <option value="Card">ID Card</option>
+                            <option value="Manual">Manual Entry</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Overtime Eligibility</label>
+                        <select id="OvertimeEligibility" name="OvertimeEligibility" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Vacation Days</label>
+                        <input type="number" id="VacationDays" name="VacationDays" value="15" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Sick Days</label>
+                        <input type="number" id="SickDays" name="SickDays" value="10" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Personal Days</label>
+                        <input type="number" id="PersonalDays" name="PersonalDays" value="3" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 7. Compliance & Security -->
+            <div class="bg-gray-50 p-4 rounded-lg">
+                <h3 class="text-lg font-semibold text-gray-800 mb-4 section-title">🔒 Compliance & Security</h3>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Background Check Status</label>
+                        <select id="BackgroundCheckStatus" name="BackgroundCheckStatus" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            <option value="Pending">Pending</option>
+                            <option value="Complete">Complete</option>
+                            <option value="Failed">Failed</option>
+                            <option value="Not Required">Not Required</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">NDA Signed</label>
+                        <select id="NDASigned" name="NDASigned" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            <option value="Yes">Yes</option>
+                            <option value="No">No</option>
+                            <option value="Pending">Pending</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Data Access Level *</label>
+                        <select id="DataAccessLevel" name="DataAccessLevel" required class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            <option value="Basic">Basic</option>
+                            <option value="Standard">Standard</option>
+                            <option value="Elevated">Elevated</option>
+                            <option value="Admin">Admin</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Systems Access *</label>
+                        <input type="text" id="SystemsAccess" name="SystemsAccess" required placeholder="CRM, ERP, Database, etc." class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Required Training Status *</label>
+                        <select id="RequiredTrainingStatus" name="RequiredTrainingStatus" required class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500">
+                            <option value="Complete">Complete</option>
+                            <option value="In Progress">In Progress</option>
+                            <option value="Not Started">Not Started</option>
+                            <option value="Overdue">Overdue</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form Actions -->
+            <div class="flex justify-end space-x-4 pt-6 border-t border-gray-200">
+                <button onclick="hideAddEmployeeModal()" type="button" id="cancelBtn" class="px-6 py-2 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors">
+                    Cancel
+                </button>
+                <button type="submit" class="px-6 py-2 bg-blue-500 hover:bg-blue-600 text-white rounded-lg transition-colors">
+                    Add Employee
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

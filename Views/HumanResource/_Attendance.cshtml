@@ -1,0 +1,133 @@
+﻿<div class="bg-white rounded-xl shadow-sm overflow-hidden">
+    <div class="p-6 border-b border-gray-200">
+        <div class="flex justify-between items-center mb-4">
+            <div>
+                <h3 class="text-lg font-semibold text-gray-800">Attendance Management</h3>
+                <p class="text-sm text-gray-600 mt-1">Track employee attendance, time logs, and leave records</p>
+            </div>
+            <div class="flex space-x-3">
+                <button onclick="markAttendance()" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition-colors flex items-center space-x-2">
+                    <span>✅</span>
+                    <span>Mark Attendance</span>
+                </button>
+                <button onclick="generateAttendanceReport()" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition-colors flex items-center space-x-2">
+                    <span>📊</span>
+                    <span>Generate Report</span>
+                </button>
+                <button onclick="exportAttendanceData()" class="bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded-lg transition-colors flex items-center space-x-2">
+                    <span>📤</span>
+                    <span>Export Data</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Attendance Summary Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-4 mb-6">
+            <div class="bg-gradient-to-br from-green-50 to-green-100 p-4 rounded-lg text-center">
+                <div class="text-2xl mb-2">✅</div>
+                <div class="text-xl font-bold text-green-700" id="presentToday">128</div>
+                <div class="text-green-600 text-sm">Present Today</div>
+            </div>
+            <div class="bg-gradient-to-br from-red-50 to-red-100 p-4 rounded-lg text-center">
+                <div class="text-2xl mb-2">❌</div>
+                <div class="text-xl font-bold text-red-700" id="absentToday">8</div>
+                <div class="text-red-600 text-sm">Absent Today</div>
+            </div>
+            <div class="bg-gradient-to-br from-yellow-50 to-yellow-100 p-4 rounded-lg text-center">
+                <div class="text-2xl mb-2">⏰</div>
+                <div class="text-xl font-bold text-yellow-700" id="lateToday">6</div>
+                <div class="text-yellow-600 text-sm">Late Today</div>
+            </div>
+            <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-4 rounded-lg text-center">
+                <div class="text-2xl mb-2">🏠</div>
+                <div class="text-xl font-bold text-blue-700" id="workingFromHome">12</div>
+                <div class="text-blue-600 text-sm">Working from Home</div>
+            </div>
+            <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-4 rounded-lg text-center">
+                <div class="text-2xl mb-2">📅</div>
+                <div class="text-xl font-bold text-purple-700" id="onLeaveToday">4</div>
+                <div class="text-purple-600 text-sm">On Leave Today</div>
+            </div>
+        </div>
+
+        <!-- Attendance Filter Controls -->
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-4 mb-4">
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Search by Name</label>
+                <input type="text" id="attendanceNameFilter" placeholder="Search employees..." class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" onkeyup="applyAttendanceFilters()">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Department</label>
+                <select id="attendanceDepartmentFilter" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" onchange="applyAttendanceFilters()">
+                    <option value="">All Departments</option>
+                    <option value="Engineering">Engineering</option>
+                    <option value="Marketing">Marketing</option>
+                    <option value="Sales">Sales</option>
+                    <option value="Finance">Finance</option>
+                    <option value="Human Resources">Human Resources</option>
+                    <option value="Operations">Operations</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Date Range</label>
+                <select id="attendanceDateFilter" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" onchange="applyAttendanceFilters()">
+                    <option value="today">Today</option>
+                    <option value="week">This Week</option>
+                    <option value="month">This Month</option>
+                    <option value="custom">Custom Range</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Status</label>
+                <select id="attendanceStatusFilter" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" onchange="applyAttendanceFilters()">
+                    <option value="">All Statuses</option>
+                    <option value="Present">✅ Present</option>
+                    <option value="Absent">❌ Absent</option>
+                    <option value="Late">⏰ Late</option>
+                    <option value="Half Day">🕐 Half Day</option>
+                    <option value="Work from Home">🏠 Work from Home</option>
+                    <option value="On Leave">📅 On Leave</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Location</label>
+                <select id="attendanceLocationFilter" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" onchange="applyAttendanceFilters()">
+                    <option value="">All Locations</option>
+                    <option value="Office">Office</option>
+                    <option value="Remote">Remote</option>
+                    <option value="Hybrid">Hybrid</option>
+                    <option value="Field">Field Work</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Attendance Filter Summary -->
+        <div class="flex justify-between items-center">
+            <div id="attendanceFilterSummary" class="text-sm text-gray-600"></div>
+            <button onclick="clearAttendanceFilters()" class="text-sm text-blue-600 hover:text-blue-800 underline">
+                Clear All Filters
+            </button>
+        </div>
+    </div>
+    <div class="overflow-x-auto">
+        <table class="w-full">
+            <thead class="bg-gray-50">
+                <tr>
+                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Employee</th>
+                    <th class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase">Department</th>
+                    <th class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase">Date</th>
+                    <th class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase">Clock In</th>
+                    <th class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase">Clock Out</th>
+                    <th class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase">Break Time</th>
+                    <th class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase">Total Hours</th>
+                    <th class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+                    <th class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase">Location</th>
+                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="attendanceTableBody" class="divide-y divide-gray-200">
+                <!-- Attendance records will be populated by JavaScript -->
+            </tbody>
+        </table>
+    </div>
+</div>

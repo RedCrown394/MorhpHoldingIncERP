@@ -1,0 +1,80 @@
+﻿<div class="bg-white rounded-xl shadow-sm overflow-hidden">
+    <div class="p-6 border-b border-gray-200">
+        <div class="flex justify-between items-center mb-4">
+            <div>
+                <h3 class="text-lg font-semibold text-gray-800">SSS Records Management</h3>
+                <p class="text-sm text-gray-600 mt-1">Social Security System employee records and salary credits</p>
+            </div>
+            <div class="flex space-x-3">
+                <button onclick="addSSRecord()" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition-colors flex items-center space-x-2">
+                    <span>➕</span>
+                    <span>Add SS Record</span>
+                </button>
+                <button onclick="exportSSRecords()" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition-colors flex items-center space-x-2">
+                    <span>📊</span>
+                    <span>Export Records</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- SS Records Filter Controls -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Search by Name</label>
+                <input type="text" id="ssNameFilter" placeholder="Search employees..." class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" onkeyup="applySSFilters()">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Department</label>
+                <select id="ssDepartmentFilter" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" onchange="applySSFilters()">
+                    <option value="">All Departments</option>
+                    <option value="Engineering">Engineering</option>
+                    <option value="Marketing">Marketing</option>
+                    <option value="Sales">Sales</option>
+                    <option value="Finance">Finance</option>
+                    <option value="Human Resources">Human Resources</option>
+                    <option value="Operations">Operations</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Contract Status</label>
+                <select id="ssContractFilter" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" onchange="applySSFilters()">
+                    <option value="">All Contract Types</option>
+                    <option value="Regular">Regular</option>
+                    <option value="Probationary">Probationary</option>
+                    <option value="Part-time">Part-time</option>
+                    <option value="Contractual">Contractual</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- SS Filter Summary and Clear Button -->
+        <div class="flex justify-between items-center">
+            <div id="ssFilterSummary" class="text-sm text-gray-600"></div>
+            <button onclick="clearSSFilters()" class="text-sm text-blue-600 hover:text-blue-800 underline">
+                Clear All Filters
+            </button>
+        </div>
+    </div>
+    <div>
+        <table class="w-full">
+            <thead class="bg-gray-50">
+                <tr>
+                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Employee</th>
+                    <th class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase">Department</th>
+                    <th class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase">SSS Number</th>
+                    <th class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase">Employment Date</th>
+                    <th class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase">Initial Salary Credit</th>
+                    <th class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase">Probation End</th>
+                    <th class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase">Updated Credit</th>
+                    <th class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase">6-Month End</th>
+                    <th class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase">Final Salary</th>
+                    <th class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="ssTableBody" class="divide-y divide-gray-200">
+                <!-- SS records will be populated by JavaScript -->
+            </tbody>
+        </table>
+    </div>
+</div>

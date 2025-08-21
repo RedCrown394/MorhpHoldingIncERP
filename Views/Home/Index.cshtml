@@ -1,0 +1,175 @@
+﻿@{
+    ViewData["Title"] = "Dashboard";
+}
+@* 
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <!-- Metric Cards -->
+    <div class="metric-card p-6 rounded-xl text-white shadow-lg transition-all duration-300 card-hover">
+        <h3 class="text-lg font-medium mb-2">Total Employees</h3>
+        <p class="text-3xl font-bold">124</p>
+        <p class="text-sm opacity-80 mt-2">↑ 12% from last month</p>
+    </div>
+
+    <!-- Other metric cards... -->
+</div>
+
+<div class="bg-white p-6 rounded-xl shadow mb-8">
+    <h2 class="text-xl font-bold text-gray-800 mb-4">Sales Overview</h2>
+    <canvas id="salesChart" height="300"></canvas>
+</div> *@
+
+<!-- ===== KPI CARDS ===== -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <!-- Revenue -->
+    <div class="p-6 rounded-xl shadow bg-gray-800 text-gray-100">
+        <h3 class="text-lg font-medium mb-2 text-gray-400">Total Revenue</h3>
+        <p class="text-3xl font-bold text-emerald-400">₱12.5M</p>
+        <p class="text-sm mt-2 text-emerald-500">↑ 15% vs last year</p>
+    </div>
+
+    <!-- Net Profit -->
+    <div class="p-6 rounded-xl shadow bg-gray-800 text-gray-100">
+        <h3 class="text-lg font-medium mb-2 text-gray-400">Net Profit</h3>
+        <p class="text-3xl font-bold text-blue-400">₱3.4M</p>
+        <p class="text-sm mt-2 text-blue-500">↑ 8% margin</p>
+    </div>
+
+    <!-- Expenses -->
+    <div class="p-6 rounded-xl shadow bg-gray-800 text-gray-100">
+        <h3 class="text-lg font-medium mb-2 text-gray-400">Operating Expenses</h3>
+        <p class="text-3xl font-bold text-red-400">₱5.6M</p>
+        <p class="text-sm mt-2 text-red-500">↓ 2% vs last quarter</p>
+    </div>
+
+    <!-- Cash Flow -->
+    <div class="p-6 rounded-xl shadow bg-gray-800 text-gray-100">
+        <h3 class="text-lg font-medium mb-2 text-gray-400">Cash Flow</h3>
+        <p class="text-3xl font-bold text-indigo-400">₱1.8M</p>
+        <p class="text-sm mt-2 text-indigo-500">↑ Healthy</p>
+    </div>
+
+    <!-- Customers -->
+    <div class="p-6 rounded-xl shadow bg-gray-800 text-gray-100">
+        <h3 class="text-lg font-medium mb-2 text-gray-400">Customers</h3>
+        <p class="text-3xl font-bold text-yellow-400">42,310</p>
+        <p class="text-sm mt-2 text-yellow-500">↑ 1,200 new this month</p>
+    </div>
+
+    <!-- Orders -->
+    <div class="p-6 rounded-xl shadow bg-gray-800 text-gray-100">
+        <h3 class="text-lg font-medium mb-2 text-gray-400">Orders</h3>
+        <p class="text-3xl font-bold text-purple-400">8,742</p>
+        <p class="text-sm mt-2 text-purple-500">↑ 10% fulfilled</p>
+    </div>
+
+    <!-- Inventory -->
+    <div class="p-6 rounded-xl shadow bg-gray-800 text-gray-100">
+        <h3 class="text-lg font-medium mb-2 text-gray-400">Inventory Value</h3>
+        <p class="text-3xl font-bold text-teal-400">₱24.7M</p>
+        <p class="text-sm mt-2 text-teal-500">↓ 5% from last month</p>
+    </div>
+
+    <!-- Employees -->
+    <div class="p-6 rounded-xl shadow bg-gray-800 text-gray-100">
+        <h3 class="text-lg font-medium mb-2 text-gray-400">Employees</h3>
+        <p class="text-3xl font-bold text-pink-400">1,248</p>
+        <p class="text-sm mt-2 text-pink-500">↑ 25 new hires</p>
+    </div>
+</div>
+<!-- ===== CHARTS (2x2 layout) ===== -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+    <!-- Sales Trend -->
+    <div class="bg-white p-6 rounded-xl shadow">
+        <h2 class="text-xl font-bold text-gray-800 mb-4">Sales Trend</h2>
+        <canvas id="salesChart" height="120"></canvas>
+    </div>
+
+    <!-- Revenue vs Expenses -->
+    <div class="bg-white p-6 rounded-xl shadow">
+        <h2 class="text-xl font-bold text-gray-800 mb-4">Revenue vs Expenses</h2>
+        <canvas id="revenueChart" height="120"></canvas>
+    </div>
+
+    <!-- Orders Breakdown -->
+    <div class="bg-white p-6 rounded-xl shadow">
+        <h2 class="text-xl font-bold text-gray-800 mb-4">Orders Breakdown</h2>
+        <canvas id="ordersChart" height="120"></canvas>
+    </div>
+
+    <!-- Top Products -->
+    <div class="bg-white p-6 rounded-xl shadow">
+        <h2 class="text-xl font-bold text-gray-800 mb-4">Top Products</h2>
+        <canvas id="productsChart" height="120"></canvas>
+    </div>
+</div>
+
+<!-- ===== CHART.JS CONFIG ===== -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    // Sales Trend (Line Chart)
+    new Chart(document.getElementById("salesChart"), {
+        type: "line",
+        data: {
+            labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun"],
+            datasets: [{
+                label: "Sales (₱)",
+                data: [1200000, 1500000, 1800000, 1700000, 2200000, 2600000],
+                borderColor: "#2563eb",
+                backgroundColor: "rgba(37,99,235,0.2)",
+                tension: 0.4,
+                fill: true
+            }]
+        }
+    });
+
+    // Revenue vs Expenses (Bar Chart)
+    new Chart(document.getElementById("revenueChart"), {
+        type: "bar",
+        data: {
+            labels: ["Q1", "Q2", "Q3", "Q4"],
+            datasets: [
+                {
+                    label: "Revenue",
+                    data: [3500000, 4200000, 5000000, 5800000],
+                    backgroundColor: "#16a34a"
+                },
+                {
+                    label: "Expenses",
+                    data: [2500000, 3000000, 3600000, 4000000],
+                    backgroundColor: "#dc2626"
+                }
+            ]
+        },
+        options: { plugins: { legend: { position: "bottom" } } }
+    });
+
+    // Orders Breakdown (Doughnut Chart)
+    new Chart(document.getElementById("ordersChart"), {
+        type: "doughnut",
+        data: {
+            labels: ["Pending", "Completed", "Cancelled"],
+            datasets: [{
+                data: [874, 6721, 1147],
+                backgroundColor: ["#f59e0b", "#16a34a", "#dc2626"]
+            }]
+        },
+        options: { plugins: { legend: { position: "bottom" } } }
+    });
+
+    // Top Products (Horizontal Bar)
+    new Chart(document.getElementById("productsChart"), {
+        type: "bar",
+        data: {
+            labels: ["Product A", "Product B", "Product C", "Product D"],
+            datasets: [{
+                label: "Units Sold",
+                data: [1240, 980, 875, 642],
+                backgroundColor: "#8b5cf6"
+            }]
+        },
+        options: {
+            indexAxis: "y",
+            plugins: { legend: { display: false } }
+        }
+    });
+</script>

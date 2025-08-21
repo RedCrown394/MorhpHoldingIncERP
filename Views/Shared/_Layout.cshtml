@@ -1,0 +1,85 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - ModernERP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .sidebar-item:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .card-hover:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .metric-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .metric-card-2 {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .metric-card-3 {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .metric-card-4 {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .hr-tab-content {
+            display: none;
+        }
+
+            .hr-tab-content.active {
+                display: block;
+            }
+
+        .sidebar-item.active {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .hr-tab.active {
+            border-bottom: 3px solid #667eea;
+            color: #667eea;
+        }
+    </style>
+    @RenderSection("Styles", required: false)
+</head>
+<body class="bg-gray-50">
+    <partial name="_Header" />
+    <div class="flex pt-16">
+        <partial name="_Sidebar" />
+        <main class="flex-1 ml-64 p-6">
+            @RenderBody()
+        </main>
+    </div>
+
+    @RenderSection("Scripts", required: false)
+    <script src="~/js/site.js" asp-append-version="true"></script>
+
+    @if (Context.Request.Path.StartsWithSegments("/HumanResource"))
+    {
+        <script src="~/js/humanresource/humanresource.js" asp-append-version="true"></script>
+        <script src="~/js/humanresource/employeedirectory.js" asp-append-version="true"></script>
+        <script src="~/js/humanresource/attendance.js" asp-append-version="true"></script>
+        <script src="~/js/humanresource/sssrecords.js" asp-append-version="true"></script>
+    }
+</body>
+</html>

@@ -1,0 +1,45 @@
+﻿@{
+    ViewData["Title"] = "Human Resources";
+}
+
+<div class="hr-module">
+    <div class="mb-6">
+        <h2 class="text-3xl font-bold text-gray-800 mb-2">Human Resources</h2>
+        <p class="text-gray-600">Manage your workforce and HR processes</p>
+    </div>
+
+    <!-- Tab Navigation -->
+    <div class="border-b border-gray-200 mb-6">
+        <nav class="flex space-x-8">
+            <button data-tab="employeeDirectory" class="hr-tab active py-4 px-1 font-medium text-sm">
+                Employee Directory
+            </button>
+            <button data-tab="attendance" class="hr-tab py-4 px-1 font-medium text-sm">
+                Attendance
+            </button>
+            <button data-tab="payroll" class="hr-tab py-4 px-1 font-medium text-sm">
+                Payroll
+            </button>
+            <button data-tab="sssrecords" class="hr-tab py-4 px-1 font-medium text-sm">
+                SSS Records
+            </button>
+        </nav>
+    </div>
+
+    <!-- Tab Contents -->
+    <div id="employeeDirectoryContent" class="hr-tab-content active">
+        @await Html.PartialAsync("_EmployeeDirectory")
+    </div>
+
+    <div id="attendanceContent" class="hr-tab-content hidden">
+        @await Html.PartialAsync("_Attendance")
+    </div>
+
+    <div id="payrollContent" class="hr-tab-content hidden">
+        @await Html.PartialAsync("_Payroll")
+    </div>
+
+    <div id="sssContent" class="hr-tab-content hidden">
+        @await Html.PartialAsync("_SSSRecords")
+    </div>
+</div>

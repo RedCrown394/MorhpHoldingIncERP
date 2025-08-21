@@ -1,0 +1,115 @@
+﻿<div class="bg-white rounded-xl shadow-sm overflow-hidden">
+    <div class="p-6 border-b border-gray-200">
+        <div class="flex justify-between items-center mb-4">
+            <div>
+                <h3 class="text-lg font-semibold text-gray-800">Payroll Management</h3>
+                <p class="text-sm text-gray-600 mt-1">Manage employee payroll, salaries, and compensation</p>
+            </div>
+            <div class="flex space-x-3">
+                <button onclick="processPayroll()" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-lg transition-colors flex items-center space-x-2">
+                    <span>💰</span>
+                    <span>Process Payroll</span>
+                </button>
+                <button onclick="generatePayslips()" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-lg transition-colors flex items-center space-x-2">
+                    <span>📄</span>
+                    <span>Generate Payslips</span>
+                </button>
+                <button onclick="exportPayrollData()" class="bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded-lg transition-colors flex items-center space-x-2">
+                    <span>📊</span>
+                    <span>Export Data</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Payroll Summary Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-6">
+            <div class="bg-gradient-to-br from-green-50 to-green-100 p-4 rounded-lg text-center">
+                <div class="text-2xl mb-2">💰</div>
+                <div class="text-xl font-bold text-green-700" id="totalPayroll">₱12,450,000</div>
+                <div class="text-green-600 text-sm">Total Monthly Payroll</div>
+            </div>
+            <div class="bg-gradient-to-br from-blue-50 to-blue-100 p-4 rounded-lg text-center">
+                <div class="text-2xl mb-2">👥</div>
+                <div class="text-xl font-bold text-blue-700" id="payrollEmployees">142</div>
+                <div class="text-blue-600 text-sm">Active Employees</div>
+            </div>
+            <div class="bg-gradient-to-br from-yellow-50 to-yellow-100 p-4 rounded-lg text-center">
+                <div class="text-2xl mb-2">📊</div>
+                <div class="text-xl font-bold text-yellow-700" id="avgSalary">₱87,676</div>
+                <div class="text-yellow-600 text-sm">Average Salary</div>
+            </div>
+            <div class="bg-gradient-to-br from-purple-50 to-purple-100 p-4 rounded-lg text-center">
+                <div class="text-2xl mb-2">🏦</div>
+                <div class="text-xl font-bold text-purple-700" id="totalDeductions">₱2,890,000</div>
+                <div class="text-purple-600 text-sm">Total Deductions</div>
+            </div>
+        </div>
+
+        <!-- Payroll Filter Controls -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Search by Name</label>
+                <input type="text" id="payrollNameFilter" placeholder="Search employees..." class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" onkeyup="applyPayrollFilters()">
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Department</label>
+                <select id="payrollDepartmentFilter" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" onchange="applyPayrollFilters()">
+                    <option value="">All Departments</option>
+                    <option value="Engineering">Engineering</option>
+                    <option value="Marketing">Marketing</option>
+                    <option value="Sales">Sales</option>
+                    <option value="Finance">Finance</option>
+                    <option value="Human Resources">Human Resources</option>
+                    <option value="Operations">Operations</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Pay Period</label>
+                <select id="payPeriodFilter" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" onchange="applyPayrollFilters()">
+                    <option value="current">Current Month</option>
+                    <option value="previous">Previous Month</option>
+                    <option value="custom">Custom Range</option>
+                </select>
+            </div>
+            <div>
+                <label class="block text-sm font-medium text-gray-700 mb-1">Status</label>
+                <select id="payrollStatusFilter" class="w-full p-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500" onchange="applyPayrollFilters()">
+                    <option value="">All Statuses</option>
+                    <option value="Processed">✅ Processed</option>
+                    <option value="Pending">⏳ Pending</option>
+                    <option value="On Hold">⏸️ On Hold</option>
+                    <option value="Reviewed">👁️ Reviewed</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Payroll Filter Summary -->
+        <div class="flex justify-between items-center">
+            <div id="payrollFilterSummary" class="text-sm text-gray-600"></div>
+            <button onclick="clearPayrollFilters()" class="text-sm text-blue-600 hover:text-blue-800 underline">
+                Clear All Filters
+            </button>
+        </div>
+    </div>
+    <div class="overflow-x-auto">
+        <table class="w-full">
+            <thead class="bg-gray-50">
+                <tr>
+                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Employee</th>
+                    <th class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase">Department</th>
+                    <th class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase">Base Salary</th>
+                    <th class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase">Allowances</th>
+                    <th class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase">Overtime</th>
+                    <th class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase">Gross Pay</th>
+                    <th class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase">Deductions</th>
+                    <th class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase">Net Pay</th>
+                    <th class="px-3 py-3 text-left text-xs font-medium text-gray-500 uppercase">Status</th>
+                    <th class="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="payrollTableBody" class="divide-y divide-gray-200">
+                <!-- Payroll records will be populated by JavaScript -->
+            </tbody>
+        </table>
+    </div>
+</div>
